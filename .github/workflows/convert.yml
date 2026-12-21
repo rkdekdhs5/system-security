@@ -1,0 +1,21 @@
+name: Convert DOCX to PDF
+on:
+  workflow_dispatch:
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install LibreOffice + Korean fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libreoffice-writer fonts-noto-cjk
+      - name: Convert all DOCX to PDF
+        run: |
+          mkdir -p out
+          soffice --headless --convert-to pdf --outdir out *.docx
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: converted-pdf
+          path: out/
