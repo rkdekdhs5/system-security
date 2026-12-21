@@ -1,5 +1,7 @@
 name: Convert DOCX to PDF
 on:
+  push:
+    paths: ['**/*.docx']
   workflow_dispatch:
 jobs:
   convert:
